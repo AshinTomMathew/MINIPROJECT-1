@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastTrack Courier Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" onerror="document.body.style.fontFamily = 'Arial, sans-serif';">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Previous styles remain unchanged */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Arial', sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --background: #f8fafc;
+            --text: #0f172a;
+            --border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            position: relative;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&q=80') center/cover;
+            opacity: 0.1;
+            z-index: 0;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.05; }
+            50% { opacity: 0.15; }
+        }
+
+        header h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 0.8rem;
+            color: white;
+            background: linear-gradient(to right, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            box-shadow: 0 4px 20px var(--shadow);
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        nav button {
+            background: none;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.6rem 1.5rem;
+            cursor: pointer;
+            margin: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            touch-action: manipulation;
+        }
+
+        nav button i {
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        nav button:hover i {
+            transform: translateX(3px);
+        }
+
+        nav button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        nav button:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        nav button:hover::before {
+            left: 0;
+        }
+
+        .section {
+            background: white;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            position: relative;
+            padding-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h2 i {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--accent);
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-col {
+            flex: 1;
+            background: var(--background);
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+            min-width: 0;
+        }
+
+        .form-col:hover {
+            background: white;
+            box-shadow: 0 5px 15px var(--shadow);
+            transform: translateY(-3px);
+        }
+
+        .form-col h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-col h3 i {
+            color: var(--accent);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .error-message {
+            color: #dc2626;
+            font-size: 0.85rem;
+            display: none;
+            margin-top: -0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+            margin: 1.5rem auto 0;
+            min-width: 180px;
+            touch-action: manipulation;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            position: relative;
+            overflow: hidden;
+            min-width: 120px;
+            touch-action: manipulation;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .payment-option i {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .payment-option h4 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+        }
+
+        .payment-option p {
+            color: var(--secondary);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+
+        .order-list {
+            list-style: none;
+        }
+
+        .order-item {
+            background: var(--background);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 16px;
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+        }
+
+        .order-item:hover {
+            transform: translateX(5px);
+            background: white;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .order-item h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .order-item h3 i {
+            color: var(--accent);
+        }
+
+        #trackingResult {
+            margin-top: 1.5rem;
+        }
+
+        .success {
+            background: #f0f9ff;
+            color: var(--primary);
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #dc2626;
+            border-left: 5px solid #dc2626;
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .status-updates {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .status-updates h4 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-update {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-update i {
+            color: var(--accent);
+            font-size: 1rem;
+        }
+
+        .status-update:last-child {
+            border-bottom: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px var(--shadow);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+        button.later-button {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.6rem 1.5rem;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50px;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            display: inline-block;
+            touch-action: manipulation;
+        }
+
+        button.later-button:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .track-button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+            margin: 1rem auto 0;
+            touch-action: manipulation;
+        }
+
+        .delete-button {
+            background: #dc2626;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            touch-action: manipulation;
+        }
+
+        .delete-button:hover {
+            background: #b91c1c;
+        }
+
+        .modal-content h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        .modal-content p {
+            color: var(--text);
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+        }
+
+        .modal-content button {
+            padding: 0.8rem 2rem;
+            margin: 0.8rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0.5rem;
+            }
+
+            header {
+                padding: 1.5rem 0.5rem;
+            }
+
+            nav {
+                padding: 0.8rem;
+                margin: 1rem 0.5rem;
+            }
+
+            nav button {
+                display: block;
+                width: 80%;
+                margin: 0.5rem auto;
+            }
+
+            .section {
+                padding: 1rem;
+                margin: 1rem 0.5rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+            }
+
+            .form-col {
+                padding: 1rem;
+            }
+
+            .payment-options {
+                flex-direction: column;
+            }
+
+            .payment-option {
+                margin-bottom: 0.8rem;
+            }
+
+            .order-item {
+                padding: 1rem;
+            }
+
+            button[type="submit"] {
+                width: 100%;
+            }
+
+            .track-button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            header p {
+                font-size: 0.9rem;
+            }
+
+            .section h2 {
+                font-size: 1.2rem;
+            }
+
+            .form-col h3 {
+                font-size: 1rem;
+            }
+
+            input, textarea, select {
+                padding: 0.6rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>FastTrack Courier Services</h1>
+        <p>Swift, Secure, and Professional Delivery Solutions</p>
+    </header>
+
+    <div class="container">
+        <nav>
+            <button onclick="showSection('createOrder')">
+                <i class="fas fa-plus"></i>
+                Create Order
+            </button>
+            <button onclick="showSection('trackOrder')">
+                <i class="fas fa-search"></i>
+                Track Order
+            </button>
+            <button onclick="showSection('orderHistory')">
+                <i class="fas fa-history"></i>
+                Order History
+            </button>
+        </nav>
+
+        <div id="createOrder" class="section">
+            <h2><i class="fas fa-box"></i> Create New Order</h2>
+            <form id="orderForm">
+                <div class="form-row">
+                    <div class="form-col">
+                        <h3><i class="fas fa-location-dot"></i> Pickup Details</h3>
+                        <div class="form-group">
+                            <label for="senderName">Sender Name</label>
+                            <input type="text" id="senderName" required placeholder="Enter sender's full name">
+                            <span class="error-message" id="senderNameError">Sender name must be 2-50 characters (letters and spaces only).</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderPhone">Sender Phone Number</label>
+                            <input type="tel" id="senderPhone" required placeholder="Enter sender's phone number">
+                            <span class="error-message" id="senderPhoneError">Sender phone must be a 10-digit number.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="senderAddress">Pickup Address</label>
+                            <textarea id="senderAddress" required placeholder="Enter complete pickup address" rows="3"></textarea>
+                            <span class="error-message" id="senderAddressError">Pickup address must be 5-200 characters.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="pickupDate">Preferred Pickup Date</label>
+                            <input type="date" id="pickupDate" required>
+                            <span class="error-message" id="pickupDateError">Pickup date must be today or in the future.</span>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <h3><i class="fas fa-map-marker-alt"></i> Delivery Details</h3>
+                        <div class="form-group">
+                            <label for="receiverName">Receiver Name</label>
+                            <input type="text" id="receiverName" required placeholder="Enter receiver's full name">
+                            <span class="error-message" id="receiverNameError">Receiver name must be 2-50 characters (letters and spaces only).</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="receiverPhone">Receiver Phone Number</label>
+                            <input type="tel" id="receiverPhone" required placeholder="Enter receiver's phone number">
+                            <span class="error-message" id="receiverPhoneError">Receiver phone must be a 10-digit number.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="receiverAddress">Delivery Address</label>
+                            <textarea id="receiverAddress" required placeholder="Enter complete delivery address" rows="3"></textarea>
+                            <span class="error-message" id="receiverAddressError">Delivery address must be 5-200 characters.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <h3><i class="fas fa-box-open"></i> Parcel Details</h3>
+                        <div class="form-group">
+                            <label for="parcelType">Parcel Type</label>
+                            <select id="parcelType" required>
+                                <option value="">Select parcel type</option>
+                                <option value="document">Document</option>
+                                <option value="package">Package</option>
+                                <option value="fragile">Fragile</option>
+                                <option value="heavy">Heavy Goods</option>
+                            </select>
+                            <span class="error-message" id="parcelTypeError">Please select a valid parcel type.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="parcelWeight">Parcel Weight (kg)</label>
+                            <input type="number" id="parcelWeight" required min="0.1" step="0.1" placeholder="Enter parcel weight">
+                            <span class="error-message" id="parcelWeightError">Weight must be between 0.1 and 1000 kg.</span>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <h3><i class="fas fa-credit-card"></i> Payment Details</h3>
+                        <div class="form-group">
+                            <label>Payment Mode</label>
+                            <div class="payment-options">
+                                <div class="payment-option" onclick="selectPayment('cash')">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <h4>Cash on Delivery</h4>
+                                    <p>Pay when package arrives</p>
+                                </div>
+                                <div class="payment-option" onclick="selectPayment('wallet')">
+                                    <i class="fas fa-wallet"></i>
+                                    <h4>Digital Wallet</h4>
+                                    <p>UPI, PayTM, etc.</p>
+                                </div>
+                            </div>
+                            <input type="hidden" id="paymentMode" required>
+                            <span class="error-message" id="paymentModeError">Please select a payment mode.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit">Create Order</button>
+            </form>
+        </div>
+
+        <div id="trackOrder" class="section" style="display: none;">
+            <h2><i class="fas fa-search"></i> Track Your Order</h2>
+            <div class="form-group">
+                <label for="trackingId">Tracking ID</label>
+                <input type="text" id="trackingId" placeholder="Enter your tracking ID">
+                <button class="track-button" onclick="trackOrder()">Track Order</button>
+            </div>
+            <div id="trackingResult"></div>
+        </div>
+
+        <div id="orderHistory" class="section" style="display: none;">
+            <h2><i class="fas fa-history"></i> Order History</h2>
+            <ul id="orderList" class="order-list"></ul>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">×</span>
+            <h2>Order Created Successfully!</h2>
+            <p id="modalContent"></p>
+            <button class="track-button" onclick="redirectToPayment()">Proceed to Payment</button>
+            <button class="later-button" onclick="closeModal()">Later</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('keydown', function(event) {
+            if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'a') {
+                event.preventDefault();
+                const password = prompt('Enter admin password:');
+                if (password === 'fasttrack123' || password === null) {
+                    window.location.href = 'admin.html';
+                } else {
+                    alert('Incorrect password!');
+                }
+            }
+        });
+
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+        let currentOrder = null;
+
+        document.getElementById('pickupDate').min = new Date().toISOString().split('T')[0];
+
+        function generateTrackingId() {
+            return 'FT' + Math.random().toString(36).substr(2, 9).toUpperCase();
+        }
+
+        function selectPayment(mode) {
+            document.querySelectorAll('.payment-option').forEach(option => option.classList.remove('selected'));
+            document.querySelector(`.payment-option:nth-child(${mode === 'cash' ? 1 : 2})`).classList.add('selected');
+            document.getElementById('paymentMode').value = mode;
+        }
+
+        function showSection(sectionId) {
+            document.getElementById('createOrder').style.display = 'none';
+            document.getElementById('trackOrder').style.display = 'none';
+            document.getElementById('orderHistory').style.display = 'none';
+            document.getElementById(sectionId).style.display = 'block';
+
+            if (sectionId === 'orderHistory') {
+                displayOrders();
+            }
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const senderName = document.getElementById('senderName').value.trim();
+            const senderPhone = document.getElementById('senderPhone').value.trim();
+            const senderAddress = document.getElementById('senderAddress').value.trim();
+            const pickupDate = document.getElementById('pickupDate').value;
+            const receiverName = document.getElementById('receiverName').value.trim();
+            const receiverPhone = document.getElementById('receiverPhone').value.trim();
+            const receiverAddress = document.getElementById('receiverAddress').value.trim();
+            const parcelType = document.getElementById('parcelType').value;
+            const parcelWeight = document.getElementById('parcelWeight').value;
+            const paymentMode = document.getElementById('paymentMode').value;
+
+            let isValid = true;
+            const nameRegex = /^[A-Za-z\s]{2,50}$/;
+            const phoneRegex = /^\d{10}$/;
+            const today = new Date().toISOString().split('T')[0];
+
+            document.querySelectorAll('.error-message').forEach(error => error.style.display = 'none');
+
+            if (!nameRegex.test(senderName)) {
+                document.getElementById('senderNameError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!phoneRegex.test(senderPhone)) {
+                document.getElementById('senderPhoneError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (senderAddress.length < 5 || senderAddress.length > 200) {
+                document.getElementById('senderAddressError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!pickupDate || pickupDate < today) {
+                document.getElementById('pickupDateError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!nameRegex.test(receiverName)) {
+                document.getElementById('receiverNameError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!phoneRegex.test(receiverPhone)) {
+                document.getElementById('receiverPhoneError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (receiverAddress.length < 5 || receiverAddress.length > 200) {
+                document.getElementById('receiverAddressError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!parcelType || !['document', 'package', 'fragile', 'heavy'].includes(parcelType)) {
+                document.getElementById('parcelTypeError').style.display = 'block';
+                isValid = false;
+            }
+
+            const weight = parseFloat(parcelWeight);
+            if (isNaN(weight) || weight < 0.1 || weight > 1000) {
+                document.getElementById('parcelWeightError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!paymentMode || !['cash', 'wallet'].includes(paymentMode)) {
+                document.getElementById('paymentModeError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!isValid) {
+                return;
+            }
+
+            try {
+                const order = {
+                    trackingId: generateTrackingId(),
+                    senderName,
+                    senderPhone,
+                    senderAddress,
+                    pickupDate,
+                    receiverName,
+                    receiverPhone,
+                    receiverAddress,
+                    parcelType,
+                    parcelWeight: weight,
+                    paymentMode,
+                    status: 'Order Placed',
+                    date: new Date().toLocaleString(),
+                    updates: [{ status: 'Order Placed', date: new Date().toLocaleString() }],
+                    paymentStatus: 'pending'  // Added payment status
+                };
+
+                const estimatedAmount = estimateAmount(order.parcelWeight, order.parcelType);
+                order.estimatedAmount = estimatedAmount;
+
+                orders.push(order);
+                localStorage.setItem('orders', JSON.stringify(orders));
+                currentOrder = order;
+
+                document.getElementById('modalContent').innerHTML = `
+                    <strong>Tracking ID:</strong> ${order.trackingId}<br>
+                    <strong>Estimated Amount:</strong> $${estimatedAmount.toFixed(2)}<br>
+                    <strong>Payment Mode:</strong> ${order.paymentMode === 'cash' ? 'Cash on Delivery' : 'Digital Wallet'}
+                `;
+                document.getElementById('orderModal').style.display = 'block';
+
+                this.reset();
+                document.querySelectorAll('.payment-option').forEach(option => option.classList.remove('selected'));
+                document.getElementById('paymentMode').value = '';
+            } catch (error) {
+                console.error('Error creating order:', error);
+                alert('An error occurred while creating the order. Please try again.');
+            }
+        });
+
+        function estimateAmount(weight, type) {
+            let baseRate = 5;
+            let weightRate = weight * 2;
+            let typeMultiplier = 1;
+
+            switch (type) {
+                case 'document': typeMultiplier = 1; break;
+                case 'package': typeMultiplier = 1.5; break;
+                case 'fragile': typeMultiplier = 2; break;
+                case 'heavy': typeMultiplier = 3; break;
+            }
+
+            return (baseRate + weightRate) * typeMultiplier;
+        }
+
+        function trackOrder() {
+            const trackingId = document.getElementById('trackingId').value.trim();
+            const resultDiv = document.getElementById('trackingResult');
+            const order = orders.find(o => o.trackingId === trackingId);
+
+            if (order) {
+                let statusIcon;
+                let movementStatus;
+
+                switch (order.status) {
+                    case 'Delivered':
+                        statusIcon = '<i class="fas fa-check-circle" style="color: green;"></i>';
+                        movementStatus = 'Delivered';
+                        break;
+                    case 'In Transit':
+                        statusIcon = '<i class="fas fa-truck" style="color: orange;"></i>';
+                        movementStatus = 'In Transit';
+                        break;
+                    case 'Order Placed':
+                    default:
+                        statusIcon = '<i class="fas fa-clock" style="color: blue;"></i>';
+                        movementStatus = 'Order Placed';
+                        break;
+                }
+
+                let paymentButton = '';
+                if (order.paymentMode === 'wallet' && order.status !== 'Delivered' ) {
+                    paymentButton = `
+                        <button class="track-button" onclick="redirectToPaymentFromTracking('${order.trackingId}')">
+                            <i class="fas fa-credit-card"></i> Proceed to Payment
+                        </button>
+                    `;
+                }
+
+                resultDiv.innerHTML = `
+                    <div class="success">
+                        <h3>${statusIcon} Order Found</h3>
+                        <p><strong>Status:</strong> ${order.status}</p>
+                        <p><strong>Sender:</strong> ${order.senderName}</p>
+                        <p><strong>Pickup Address:</strong> ${order.senderAddress}</p>
+                        <p><strong>Pickup Date:</strong> ${order.pickupDate}</p>
+                        <p><strong>Receiver:</strong> ${order.receiverName}</p>
+                        <p><strong>Delivery Address:</strong> ${order.receiverAddress}</p>
+                        <p><strong>Parcel Type:</strong> ${order.parcelType}</p>
+                        <p><strong>Payment Mode:</strong> ${order.paymentMode === 'cash' ? 'Cash on Delivery' : 'Digital Wallet'}</p>
+                        <p><strong>Payment Status:</strong> ${order.paymentStatus === 'paid' ? 'Completed' : 'Pending'}</p>
+                        <p><strong>Estimated Amount:</strong> $${order.estimatedAmount.toFixed(2)}</p>
+                        <p><strong>Date:</strong> ${order.date}</p>
+                        <p><strong>Movement Status:</strong> ${movementStatus}</p>
+                        <div class="status-updates">
+                            <h4><i class="fas fa-clock"></i> Status Updates</h4>
+                            ${order.updates.map(update => `
+                                <div class="status-update">
+                                    <i class="fas fa-circle-check"></i>
+                                    <strong>${update.date}</strong>: ${update.status}
+                                </div>
+                            `).join('')}
+                        </div>
+                        ${paymentButton}
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="error">
+                        <p><i class="fas fa-exclamation-circle"></i> No order found with tracking ID: ${trackingId}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function redirectToPayment() {
+            if (currentOrder) {
+                if (currentOrder.paymentMode === 'wallet') {
+                    const url = `upi_payment.html?amount=${encodeURIComponent(currentOrder.estimatedAmount)}&transactionId=${encodeURIComponent(currentOrder.trackingId)}&date=${encodeURIComponent(new Date().toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' }))}&time=${encodeURIComponent(new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false }))}`;
+                    // Simulate payment completion for demo purposes
+                    const orderIndex = orders.findIndex(o => o.trackingId === currentOrder.trackingId);
+                    if (orderIndex !== -1) {
+                        orders[orderIndex].paymentStatus = 'paid';
+                        localStorage.setItem('orders', JSON.stringify(orders));
+                    }
+                    window.location.href = url;
+                } else {
+                    alert('Payment will be made on delivery.');
+                    closeModal();
+                }
+            }
+        }
+
+        function redirectToPaymentFromTracking(trackingId) {
+            const order = orders.find(o => o.trackingId === trackingId);
+            if (order && order.paymentMode === 'wallet') {
+                const url = `upi_payment.html?amount=${encodeURIComponent(order.estimatedAmount)}&transactionId=${encodeURIComponent(order.trackingId)}&date=${encodeURIComponent(new Date().toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' }))}&time=${encodeURIComponent(new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false }))}`;
+                // Simulate payment completion for demo purposes
+                const orderIndex = orders.findIndex(o => o.trackingId === trackingId);
+                if (orderIndex !== -1) {
+                    orders[orderIndex].paymentStatus = 'paid';
+                    localStorage.setItem('orders', JSON.stringify(orders));
+                }
+                window.location.href = url;
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+            currentOrder = null;
+        }
+
+        function displayOrders() {
+            const orderList = document.getElementById('orderList');
+            
+            // Sort orders: newest first, paid orders last
+            const sortedOrders = orders.sort((a, b) => {
+                if (a.paymentStatus === 'pending' && b.paymentStatus === 'paid') return -1;
+                if (a.paymentStatus === 'paid' && b.paymentStatus === 'pending') return 1;
+                return new Date(b.date) - new Date(a.date);
+            });
+
+            orderList.innerHTML = sortedOrders.map(order => `
+                <li class="order-item" style="${order.paymentStatus === 'paid' ? 
+                    'font-style: italic; background-color: #f0f0f0;' : ''}">
+                    <h3><i class="fas fa-box"></i> Tracking ID: ${order.trackingId}</h3>
+                    <p><strong>Status:</strong> ${order.status}</p>
+                    <p><strong>Sender:</strong> ${order.senderName}</p>
+                    <p><strong>Pickup Date:</strong> ${order.pickupDate}</p>
+                    <p><strong>Receiver:</strong> ${order.receiverName}</p>
+                    <p><strong>Parcel Type:</strong> ${order.parcelType}</p>
+                    <p><strong>Weight:</strong> ${order.parcelWeight}kg</p>
+                    <p><strong>Payment Mode:</strong> ${order.paymentMode}</p>
+                    <p><strong>Payment Status:</strong> ${order.paymentStatus === 'paid' ? 'Completed' : 'Pending'}</p>
+                    <p><strong>Estimated Amount:</strong> $${order.estimatedAmount.toFixed(2)}</p>
+                    <p><strong>Date:</strong> ${order.date}</p>
+                    <button class="delete-button" onclick="deleteOrder('${order.trackingId}')">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        function deleteOrder(trackingId) {
+            orders = orders.filter(order => order.trackingId !== trackingId);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            displayOrders();
+        }
+
+        displayOrders();
+    </script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - FastTrack Courier Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+
+        .form-col {
+            flex: 1;
+            background: var(--background);
+            padding: 2rem;
+            border-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+        }
+
+        .form-col:hover {
+            background: white;
+            box-shadow: 0 5px 15px var(--shadow);
+            transform: translateY(-3px);
+        }
+
+        .form-col h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-col h3 i {
+            color: var(--accent);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            background: #2563eb;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            color: #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f1f5f9;
+        }
+
+        .button {
+            background: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background: #1d4ed8;
+        }
+
+        .delete-button {
+            background: #dc2626;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .delete-button:hover {
+            background: #b91c1c;
+        }
+
+        .edit-button {
+            background: #f59e0b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .edit-button:hover {
+            background: #d97706;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            width: 80%;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Admin - FastTrack Courier Services</h1>
+    </header>
+
+    <div class="container">
+        <h2>Manage Orders</h2>
+        <table id="orderTable">
+            <thead>
+                <tr>
+                    <th>Tracking ID</th>
+                    <th>Sender Name</th>
+                    <th>Receiver Name</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Orders will be populated here -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal for Editing Order -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Edit Order</h2>
+            <form id="editForm">
+                <input type="hidden" id="editTrackingId">
+                <div>
+                    <label for="editStatus">Status:</label>
+                    <select id="editStatus" required>
+                        <option value="Order Placed">Order Placed</option>
+                        <option value="In Transit">In Transit</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <button type="submit" class="button">Update Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Keyboard shortcut to go back to index.html (Ctrl + Shift + I)
+        document.addEventListener('keydown', function(event) {
+            if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === 'i') {
+                event.preventDefault(); // Prevent default browser behavior
+                const password = prompt('Enter admin password to return:');
+                if (password === 'fasttrack123' || password === null) { // Optional password check
+                    window.location.href = 'index.html';
+                } else {
+                    alert('Incorrect password!');
+                }
+                // For no password, replace the above with:
+                // window.location.href = 'index.html';
+            }
+        });
+
+        // Load orders from local storage
+        let orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+        function displayOrders() {
+            const orderTableBody = document.getElementById('orderTable').querySelector('tbody');
+            orderTableBody.innerHTML = ''; // Clear existing rows
+
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${order.trackingId}</td>
+                    <td>${order.senderName}</td>
+                    <td>${order.receiverName}</td>
+                    <td>${order.status}</td>
+                    <td>
+                        <button class="button edit-button" onclick="openEditModal('${order.trackingId}')">Edit</button>
+                        <button class="delete-button" onclick="deleteOrder('${order.trackingId}')">Delete</button>
+                    </td>
+                `;
+                orderTableBody.appendChild(row);
+            });
+        }
+
+        function openEditModal(trackingId) {
+            const order = orders.find(o => o.trackingId === trackingId);
+            document.getElementById('editTrackingId').value = order.trackingId;
+            document.getElementById('editStatus').value = order.status;
+            document.getElementById('editModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const trackingId = document.getElementById('editTrackingId').value;
+            const newStatus = document.getElementById('editStatus').value;
+
+            const order = orders.find(o => o.trackingId === trackingId);
+            order.status = newStatus; // Update the status
+            order.updates.push({
+                status: newStatus,
+                date: new Date().toLocaleString()
+            }); // Add status update to history
+            localStorage.setItem('orders', JSON.stringify(orders)); // Save to local storage
+            closeModal();
+            displayOrders(); // Refresh the order list
+        });
+
+        function deleteOrder(trackingId) {
+            orders = orders.filter(o => o.trackingId !== trackingId); // Remove the order
+            localStorage.setItem('orders', JSON.stringify(orders)); // Save to local storage
+            displayOrders(); // Refresh the order list
+        }
+
+        // Initial display of orders
+        displayOrders();
+    </script>
+</body>
+</html>
